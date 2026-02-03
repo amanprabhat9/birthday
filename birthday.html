@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shalini</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --pink-bg: #ffccd5;
+            --deep-pink: #ff4d6d;
+        }
+
+        body {
+            background-color: var(--pink-bg);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* --- Floating Hearts Background --- */
+        .heart-bg {
+            position: absolute;
+            bottom: -50px;
+            color: rgba(255, 77, 109, 0.4);
+            font-size: 20px;
+            user-select: none;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Card Styling --- */
+        .card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            z-index: 100;
+            width: 85%;
+            max-width: 400px;
+        }
+
+        h1 { color: var(--deep-pink); font-size: 1.8rem; margin-bottom: 30px; }
+        
+        .btns { position: relative; height: 60px; display: flex; justify-content: center; align-items: center; gap: 20px; }
+        
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        #yesBtn { background: var(--deep-pink); color: white; box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3); }
+        
+        #noBtn { 
+            background: #94a3b8; 
+            color: white; 
+            position: absolute; 
+            transition: 0.1s; 
+            touch-action: none; /* Helps with mobile dodging */
+        }
+
+        .hidden { display: none !important; }
+        
+        #success { 
+            display: none; 
+            text-align: center; 
+            z-index: 200; 
+            color: white;
+        }
+
+        #success h2 { 
+            font-size: 3rem; 
+            text-shadow: 0 0 20px var(--deep-pink); 
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHYyY3p4dzZ4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4ZzR4JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZ adventures/3OK0W6XqE9E/giphy.gif" width="130">
+        <h1>Hi Shalini please click on 'NO'</h1>
+        <div class="btns">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="moveButton()" onclick="moveButton()" ontouchstart="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div id="success">
+        <h2>Hey Shalini 💘 Just wanted you to know you’ve been on my mind more than I’ll admit ✨❤️</h2>
+	<h3> HAPPY BIRTHAY SHALINI </h3>
+        <p style="font-size: 1.5rem;">You are just perfect.</p>
+    </div>
+
+    <script>
+        // 1. Create floating hearts background on load
+        function createHearts() {
+            const heartIcons = ['❤️', '💖', '💗', '💕', '🌸'];
+            const container = document.body;
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart-bg';
+                heart.innerHTML = heartIcons[Math.floor(Math.random() * heartIcons.length)];
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = (Math.random() * 3 + 2) + 's'; // 2-5 seconds
+                heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                
+                container.appendChild(heart);
+                
+                // Remove heart after animation ends to keep site fast
+                setTimeout(() => { heart.remove(); }, 5000);
+            }, 300);
+        }
+
+        window.onload = createHearts;
+
+        // 2. The "No" button dodging logic
+        function moveButton() {
+            const btn = document.getElementById('noBtn');
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // 3. The "Yes" celebration
+        function celebrate() {
+            document.getElementById('mainCard').classList.add('hidden');
+            document.getElementById('success').style.display = 'block';
+            document.body.style.backgroundColor = '#1a0b2e'; // Switch to cosmic dark
+
+            // Intense Confetti
+            var end = Date.now() + (10 * 1000);
+            (function frame() {
+              confetti({ particleCount: 7, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d6d', '#ffffff'] });
+              confetti({ particleCount: 7, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4d6d', '#ffffff'] });
+              if (Date.now() < end) { requestAnimationFrame(frame); }
+            }());
+        }
+    </script>
+</body>
+</html>
